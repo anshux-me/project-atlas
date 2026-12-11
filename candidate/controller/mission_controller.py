@@ -63,9 +63,9 @@ def _generate_candidate_waypoints(
         candidates.append([goal_pos[0], goal_pos[1], z])
 
     # 2. Lateral / radial detours around obstacles (e.g. tall pillar or inner block)
-    for z in (0.30, 0.45, 0.60):
-        for x in (0.20, 0.35, 0.48, 0.60):
-            for y in (-0.50, -0.32, 0.0, 0.32, 0.50):
+    for z in (0.30, 0.45, 0.60, 0.72):
+        for x in (0.15, 0.25, 0.38, 0.50, 0.62):
+            for y in (-0.55, -0.36, -0.18, 0.0, 0.18, 0.36, 0.55):
                 candidates.append([x, y, z])
 
     return candidates
