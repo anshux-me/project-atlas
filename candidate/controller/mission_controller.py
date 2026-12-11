@@ -191,25 +191,25 @@ def run_mission(client: AtlasClient) -> None:
     dest_yaw = dest.get("yaw", obj_yaw)
 
     # 1. Move above object, then descend to grasp
-    pre_grasp = [obj_pos[0], obj_pos[1], obj_pos[2] + 0.14]
-    _move_to_safely(client, pre_grasp, obj_yaw, speed_scale=0.85)
-    _move_to_safely(client, [obj_pos[0], obj_pos[1], obj_pos[2]], obj_yaw, speed_scale=0.45)
+    pre_grasp = [obj_pos[0], obj_pos[1], obj_pos[2] + 0.10]
+    _move_to_safely(client, pre_grasp, obj_yaw, speed_scale=1.0)
+    _move_to_safely(client, [obj_pos[0], obj_pos[1], obj_pos[2]], obj_yaw, speed_scale=0.75)
 
     # 2. Grasp with slip recovery
     _grasp_with_recovery(client, target_id)
 
     # 3. Retreat upward, then transport to pre-release above Station B
-    _move_to_safely(client, [obj_pos[0], obj_pos[1], obj_pos[2] + 0.16], obj_yaw, speed_scale=0.75)
+    _move_to_safely(client, [obj_pos[0], obj_pos[1], obj_pos[2] + 0.12], obj_yaw, speed_scale=1.0)
     release_z = dest_pos[2] + 0.015
-    pre_release = [dest_pos[0], dest_pos[1], release_z + 0.14]
-    _move_to_safely(client, pre_release, dest_yaw, speed_scale=0.80)
+    pre_release = [dest_pos[0], dest_pos[1], release_z + 0.10]
+    _move_to_safely(client, pre_release, dest_yaw, speed_scale=1.0)
 
     # 4. Descend to safe release height and open gripper
-    _move_to_safely(client, [dest_pos[0], dest_pos[1], release_z], dest_yaw, speed_scale=0.45)
+    _move_to_safely(client, [dest_pos[0], dest_pos[1], release_z], dest_yaw, speed_scale=0.75)
     client.open_gripper()
 
     # 5. Retreat upward
-    _move_to_safely(client, pre_release, dest_yaw, speed_scale=0.85)
+    _move_to_safely(client, pre_release, dest_yaw, speed_scale=1.0)
 
     status = client.get_mission_status()["data"]
     print(f"[controller] Mission status: {status}")
