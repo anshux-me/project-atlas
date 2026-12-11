@@ -114,9 +114,9 @@ def _plan_path(
         return best_path
 
     # Two-waypoint search if single-waypoint failed
-    valid_midpoints.sort(key=lambda item: item[2])
-    for _, wp1_j, c1 in valid_midpoints[:12]:
-        for wp2, _, _ in valid_midpoints[:20]:
+    valid_midpoints.sort(key=lambda item: item[2] + _joint_dist(item[1], goal_joints))
+    for _, wp1_j, c1 in valid_midpoints[:15]:
+        for wp2, _, _ in valid_midpoints[:25]:
             wp2_j = _solve_ik_for_pose(client, wp2, goal_yaw, wp1_j)
             if wp2_j is None:
                 continue
